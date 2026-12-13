@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#172D43">
+  <title>MORNING INSIGHT</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f3f5f7;
+      color: #243447;
+      font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    header {
+      background: #172D43;
+      color: white;
+      padding: 32px 22px;
+      border-radius: 0 0 24px 24px;
+    }
+    .eyebrow { color: #f5c76a; font-size: 11px; letter-spacing: 2px; }
+    h1 { font-size: 25px; margin: 12px 0 5px; }
+    header p { color: #d8e3ed; font-size: 13px; }
+    main { padding: 20px; max-width: 650px; margin: auto; }
+    section {
+      background: white;
+      padding: 19px;
+      margin-bottom: 15px;
+      border-radius: 16px;
+      box-shadow: 0 3px 12px #172d4310;
+    }
+    h2 { font-size: 17px; margin: 8px 0; }
+    .tag { color: #8b98a5; font-size: 10px; letter-spacing: 1px; }
+    .news {
+      border-top: 1px solid #edf0f2;
+      padding: 13px 0;
+      font-size: 14px;
+    }
+    button {
+      background: #172D43;
+      color: white;
+      border: 0;
+      padding: 12px 17px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+    textarea {
+      width: 100%;
+      min-height: 100px;
+      border: 1px solid #dce2e8;
+      border-radius: 10px;
+      padding: 12px;
+      font: inherit;
+    }
+    .note { color: #84919d; font-size: 11px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="eyebrow">YOUR PERSONAL CONCIERGE</div>
+    <h1>MORNING INSIGHT</h1>
+    <p>今日を知り、考え、動き出す。</p>
+  </header>
+
+  <main>
+    <section>
+      <div class="tag">TODAY'S INSIGHT</div>
+      <h2>今日の注目ニュース</h2>
+      <p class="note">毎日のニュースを10本お届けします。</p>
+      <div id="news">
+        <div class="news">01　ニュース取得機能を準備中です</div>
+        <div class="news">02　国内・海外・経済・AI・スポーツなど</div>
+        <div class="news">03　AIによる要約と解説を予定しています</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="tag">MESSAGE OF THE DAY</div>
+      <h2>今日の朝礼メッセージ</h2>
+      <p>ニュースから得られる気づきを、社員に伝わる言葉に。</p>
+      <textarea id="message" placeholder="ここに朝礼メッセージを保存できます。"></textarea>
+      <br><br>
+      <button onclick="saveMessage()">メッセージを保存</button>
+      <p id="status" class="note"></p>
+    </section>
+
+    <section>
+      <div class="tag">ASK YOUR CONCIERGE</div>
+      <h2>自分専用のコンシェルジュ</h2>
+      <p>仕事、部下、生活、趣味。何でも相談できる場所を目指します。</p>
+      <p class="note">AI相談機能は次の開発段階で追加します。</p>
+    </section>
+  </main>
+
+  <script>
+    const message = document.getElementById("message");
+    message.value = localStorage.getItem("morningMessage") || "";
+
+    function saveMessage() {
+      localStorage.setItem("morningMessage", message.value);
+      document.getElementById("status").textContent = "保存しました。";
+    }
+  </script>
+</body>
+</html>
