@@ -114,13 +114,26 @@
     }
     
 
-async function loadNews() {
+
+async function loadNews(category = "0") {
   const newsArea = document.getElementById("news");
 
-  newsArea.textContent = "NHKニュースを取得中...";
+  const categoryNames = {
+    "0": "総合",
+    "1": "社会",
+    "2": "文化",
+    "3": "科学",
+    "4": "政治",
+    "5": "経済",
+    "6": "国際"
+  };
+
+  newsArea.textContent =
+    categoryNames[category] + "ニュースを取得中...";
 
   const feedUrl =
-    "https://news.web.nhk/n-data/conf/na/rss/cat0.xml";
+    "https://news.web.nhk/n-data/conf/na/rss/cat"
+    + category + ".xml";
 
   try {
     const response = await fetch(
@@ -129,11 +142,7 @@ async function loadNews() {
     );
 
     if (!response.ok) {
-      const corsError = response.headers.get("X-Cors-Error");
-      throw new Error(
-        "HTTP " + response.status +
-        (corsError ? " / " + corsError : "")
-      );
+      throw new Error("HTTP " + response.status);
     }
 
     const xmlText = await response.text();
@@ -210,7 +219,8 @@ async function loadNews() {
   }
 }
 
-loadNews();
+loadNews("0");
+
 
   </script>
 </body>
