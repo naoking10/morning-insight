@@ -167,10 +167,13 @@ async function loadNews() {
       newsArea.appendChild(row);
     });
 
-  } catch (error) {
-    newsArea.innerHTML =
-      '<div class="news">ニュースを取得できませんでした。時間をおいて再度お試しください。</div>';
+
+} catch (error) {
+    console.error("ニュース取得エラー:", error);
+    newsArea.textContent =
+      "取得エラー：" + error.message;
   }
+
 }
 
 loadNews();
