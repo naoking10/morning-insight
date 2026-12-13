@@ -103,33 +103,38 @@
       document.getElementById("status").textContent = "保存しました。";
     }
     
+
 async function loadNews() {
   const newsArea = document.getElementById("news");
 
-  newsArea.innerHTML =
-    '<div class="news">ニュースを取得中...</div>';
+  newsArea.textContent = "NHKニュースを取得中...";
 
   const feedUrl =
-    "https://news.google.com/rss?hl=ja&gl=JP&ceid=JP:ja";
+    "https://news.web.nhk/n-data/conf/na/rss/cat0.xml";
 
   try {
     const response = await fetch(
-      "https://proxy.cors.dev/" + feedUrl
+      "https://proxy.cors.dev/" + feedUrl,
+      { credentials: "omit" }
     );
 
     if (!response.ok) {
-      throw new Error("ニュース取得に失敗しました");
+      const corsError = response.headers.get("X-Cors-Error");
+      throw new Error(
+        "HTTP " + response.status +
+        (corsError ? " / " + corsError : "")
+      );
     }
 
     const xmlText = await response.text();
 
     const xml = new DOMParser().parseFromString(
       xmlText,
-      "text/xml"
+      "application/xml"
     );
 
     if (xml.querySelector("parsererror")) {
-      throw new Error("ニュースデータを読み込めません");
+      throw new Error("RSSの解析に失敗しました");
     }
 
     const items = Array.from(
@@ -137,7 +142,7 @@ async function loadNews() {
     ).slice(0, 10);
 
     if (items.length === 0) {
-      throw new Error("ニュースが見つかりません");
+      throw new Error("ニュースがありません");
     }
 
     newsArea.replaceChildren();
@@ -149,6 +154,12 @@ async function loadNews() {
 
       const link =
         item.querySelector("link")?.textContent?.trim();
+
+      const date =
+        item.querySelector("pubDate")?.textContent?.trim();
+
+      const summary =
+        item.querySelector("description")?.textContent?.trim();
 
       const row = document.createElement("div");
       row.className = "news";
@@ -164,16 +175,29 @@ async function loadNews() {
       }
 
       row.appendChild(a);
+
+      if (summary) {
+        const detail = document.createElement("p");
+        detail.textContent = summary;
+        detail.style.fontSize = "12px";
+        row.appendChild(detail);
+      }
+
+      if (date) {
+        const time = document.createElement("p");
+        time.textContent = date;
+        time.className = "note";
+        row.appendChild(time);
+      }
+
       newsArea.appendChild(row);
     });
 
-
-} catch (error) {
-    console.error("ニュース取得エラー:", error);
+  } catch (error) {
+    console.error("NHKニュース取得エラー:", error);
     newsArea.textContent =
       "取得エラー：" + error.message;
   }
-
 }
 
 loadNews();
