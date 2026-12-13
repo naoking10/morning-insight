@@ -69,11 +69,21 @@
       <div class="tag">TODAY'S INSIGHT</div>
       <h2>今日の注目ニュース</h2>
       <p class="note">毎日のニュースを10本お届けします。</p>
-      <div id="news">
-        <div class="news">01　ニュース取得機能を準備中です</div>
-        <div class="news">02　国内・海外・経済・AI・スポーツなど</div>
-        <div class="news">03　AIによる要約と解説を予定しています</div>
-      </div>
+      
+<div class="categories">
+  <button onclick="loadNews('0')">総合</button>
+  <button onclick="loadNews('1')">社会</button>
+  <button onclick="loadNews('2')">文化</button>
+  <button onclick="loadNews('3')">科学</button>
+  <button onclick="loadNews('4')">政治</button>
+  <button onclick="loadNews('5')">経済</button>
+  <button onclick="loadNews('6')">国際</button>
+</div>
+
+<div id="news">
+  <div class="news">ニュースを読み込みます...</div>
+</div>
+
     </section>
 
     <section>
