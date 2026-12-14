@@ -114,14 +114,17 @@
   <main>
     <section>
       <div class="tag">TODAY'S INSIGHT</div>
-      <h2>今日の注目ニュース</h2>
-      <p class="note">毎日のニュースを10本お届けします。</p>
-      
-<div style="text-align:right; margin:12px 0;">
-  <button onclick="toggleSettings()">
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin:8px 0;">
+  <h2 style="margin:0;">今日の注目ニュース</h2>
+
+  <button
+    onclick="toggleSettings()"
+    style="padding:9px 12px; white-space:nowrap; font-size:12px;"
+  >
     ⚙ ニュース設定
   </button>
 </div>
+      <p class="note">毎日のニュースを10本お届けします。</p>
       
 <div class="categories">
   <button class="active" onclick="loadNews('0')">総合</button>
