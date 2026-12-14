@@ -224,9 +224,6 @@ ${summary || "概要情報なし"}
   }
 };
 
-row.appendChild(explainButton);
-
-
       const a = document.createElement("a");
       a.textContent =
         String(index + 1).padStart(2, "0") + "　" + title;
@@ -253,6 +250,7 @@ row.appendChild(explainButton);
         row.appendChild(time);
       }
 
+      row.appendChild(explainButton);
       newsArea.appendChild(row);
     });
 
