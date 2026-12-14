@@ -70,8 +70,9 @@
       <h2>今日の注目ニュース</h2>
       <p class="note">毎日のニュースを10本お届けします。</p>
       
+
 <div class="categories">
-  <button onclick="loadNews('0')">総合</button>
+  <button class="active" onclick="loadNews('0')">総合</button>
   <button onclick="loadNews('1')">社会</button>
   <button onclick="loadNews('2')">文化</button>
   <button onclick="loadNews('3')">科学</button>
@@ -79,6 +80,7 @@
   <button onclick="loadNews('5')">経済</button>
   <button onclick="loadNews('6')">国際</button>
 </div>
+
 
 <div id="news">
   <div class="news">ニュースを読み込みます...</div>
@@ -116,6 +118,19 @@
 
 
 async function loadNews(category = "0") {
+  
+  document.querySelectorAll(".categories button").forEach(button => {
+    button.classList.remove("active");
+  });
+
+  const selectedButton = document.querySelector(
+    '.categories button[onclick="loadNews(\'' + category + '\')"]'
+  );
+
+  if (selectedButton) {
+    selectedButton.classList.add("active");
+  }
+
   const newsArea = document.getElementById("news");
 
   const categoryNames = {
