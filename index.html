@@ -183,6 +183,50 @@ async function loadNews(category = "0") {
       const row = document.createElement("div");
       row.className = "news";
 
+      
+const explainButton = document.createElement("button");
+explainButton.textContent = "AI解説";
+
+explainButton.style.marginTop = "8px";
+explainButton.style.padding = "8px 12px";
+explainButton.style.fontSize = "12px";
+
+explainButton.onclick = async () => {
+  const prompt = `
+あなたは私専属のニュース解説コンシェルジュです。
+
+次のニュースについて、わかりやすく解説してください。
+
+【ニュース】
+${title}
+
+【概要】
+${summary || "概要情報なし"}
+
+次の4つの観点で解説してください。
+
+1. 何が起きたのか？
+2. なぜ重要なのか？背景や社会への影響は？
+3. 今後どうなる可能性があるか？
+4. 私たちの仕事や生活にどんな影響があるか？
+
+専門用語はできるだけ避け、
+日本のビジネスパーソンにわかりやすく説明してください。
+事実と予測は明確に区別してください。
+  `;
+
+  try {
+    await navigator.clipboard.writeText(prompt);
+    explainButton.textContent = "解説文をコピーしました！";
+    window.open("https://chatgpt.com/", "_blank");
+  } catch (error) {
+    explainButton.textContent = "コピーできませんでした";
+  }
+};
+
+row.appendChild(explainButton);
+
+
       const a = document.createElement("a");
       a.textContent =
         String(index + 1).padStart(2, "0") + "　" + title;
