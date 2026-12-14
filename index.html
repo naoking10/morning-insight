@@ -117,7 +117,12 @@
       <h2>今日の注目ニュース</h2>
       <p class="note">毎日のニュースを10本お届けします。</p>
       
-
+<div style="text-align:right; margin:12px 0;">
+  <button onclick="toggleSettings()">
+    ⚙ ニュース設定
+  </button>
+</div>
+      
 <div class="categories">
   <button class="active" onclick="loadNews('0')">総合</button>
   <button onclick="loadNews('1')">社会</button>
@@ -133,6 +138,46 @@
   <div class="news">ニュースを読み込みます...</div>
 </div>
 
+<div id="settings" style="display:none; margin-top:20px; padding:15px; background:#f3f5f7; border-radius:12px;">
+
+  <h2>ニュース判定の設定</h2>
+
+  <p class="note">
+    ニュースの重要度を判定するキーワードを設定できます。
+  </p>
+
+  <h3 style="color:#c0392b;">重要キーワード</h3>
+  <div id="highKeywords"></div>
+
+  <input
+    id="newHighKeyword"
+    type="text"
+    placeholder="重要キーワードを追加"
+    style="width:100%; padding:10px; margin-top:8px;"
+  >
+
+  <button onclick="addKeyword('high')" style="margin-top:8px;">
+    ＋ 重要キーワードを追加
+  </button>
+
+  <hr style="margin:20px 0; border:0; border-top:1px solid #dce2e8;">
+
+  <h3 style="color:#a66b00;">注目キーワード</h3>
+  <div id="mediumKeywords"></div>
+
+  <input
+    id="newMediumKeyword"
+    type="text"
+    placeholder="注目キーワードを追加"
+    style="width:100%; padding:10px; margin-top:8px;"
+  >
+
+  <button onclick="addKeyword('medium')" style="margin-top:8px;">
+    ＋ 注目キーワードを追加
+  </button>
+
+</div>
+      
     </section>
 
     <section>
