@@ -447,6 +447,15 @@ async function loadNews(category = "0") {
       const row = document.createElement("div");
       row.className = "news";
 
+      // 重要度ラベルを表示
+const importance = judgeImportance(title, category);
+
+const importanceBadge = document.createElement("span");
+importanceBadge.className = "importance " + importance.className;
+importanceBadge.textContent = importance.label;
+
+row.appendChild(importanceBadge);
+
       
 const explainButton = document.createElement("button");
 explainButton.textContent = "AI解説";
