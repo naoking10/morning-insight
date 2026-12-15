@@ -440,8 +440,26 @@ if (!countArea) {
     ).slice(0, 10);
 
 // 重要度に応じてニュースを並べ替え
+const rank = {
+  high: 3,
+  medium: 2,
+  low: 1
+};
+
 items.sort((a, b) => {
-  // 重要度別の件数を集計
+  const titleA = a.querySelector("title")?.textContent?.trim() || "";
+  const summaryA = a.querySelector("description")?.textContent?.trim() || "";
+
+  const titleB = b.querySelector("title")?.textContent?.trim() || "";
+  const summaryB = b.querySelector("description")?.textContent?.trim() || "";
+
+  const importanceA = judgeImportance(titleA, summaryA, category);
+  const importanceB = judgeImportance(titleB, summaryB, category);
+
+  return rank[importanceB.className] - rank[importanceA.className];
+});
+
+// 重要度別の件数を集計
 const importanceCounts = {
   high: 0,
   medium: 0,
@@ -473,24 +491,6 @@ document.getElementById("importanceCounts").innerHTML = `
     <div style="font-size:11px;">参考</div>
   </div>
 `;
-  
-  const titleA = a.querySelector("title")?.textContent?.trim() || "";
-  const summaryA = a.querySelector("description")?.textContent?.trim() || "";
-
-  const titleB = b.querySelector("title")?.textContent?.trim() || "";
-  const summaryB = b.querySelector("description")?.textContent?.trim() || "";
-
-  const rank = {
-    high: 3,
-    medium: 2,
-    low: 1
-  };
-
-  const importanceA = judgeImportance(titleA, summaryA, category);
-  const importanceB = judgeImportance(titleB, summaryB, category);
-
-  return rank[importanceB.className] - rank[importanceA.className];
-});
     
     if (items.length === 0) {
       throw new Error("ニュースがありません");
