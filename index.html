@@ -451,7 +451,7 @@ async function loadNews(category = "0") {
       row.className = "news";
 
       // 重要度ラベルを表示
-const importance = judgeImportance(title, category);
+const importance = judgeImportance(title, summary, category);
 
 const importanceBadge = document.createElement("span");
 importanceBadge.className = "importance " + importance.className;
