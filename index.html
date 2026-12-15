@@ -141,9 +141,14 @@
   <div class="news">ニュースを読み込みます...</div>
 </div>
 
-<div id="settings" style="display:none; margin-top:20px; padding:15px; background:#f3f5f7; border-radius:12px;">
+<div id="settings" style="display:none; position:fixed; inset:0; z-index:1000; width:100%; height:100vh; overflow-y:auto; padding:24px 20px 40px; background:#f3f5f7; border-radius:0; margin:0;">
 
-  <h2>ニュース判定の設定</h2>
+  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:20px;">
+  <h2 style="margin:0;">ニュース判定の設定</h2>
+  <button onclick="toggleSettings()" style="padding:9px 12px; white-space:nowrap;">
+    ← ニュースに戻る
+  </button>
+</div>
 
   <p class="note">
     ニュースの重要度を判定するキーワードを設定できます。
