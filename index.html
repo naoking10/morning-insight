@@ -328,23 +328,26 @@ function saveKeywords() {
 function judgeImportance(title, summary, category) {
 
   // 重要キーワードをチェック
-  if (
-    keywordSettings.high.some(word =>
-      title.toLowerCase().includes(word.toLowerCase())
-    )
-  ) {
+  const text = (title + " " + summary).toLowerCase();
+
+// 重要キーワードをチェック
+if (
+  keywordSettings.high.some(word =>
+    text.includes(word.toLowerCase())
+  )
+) {
     return {
       label: "重要",
       className: "high"
     };
   }
 
-  // 注目キーワードをチェック
-  if (
-    keywordSettings.medium.some(word =>
-      title.toLowerCase().includes(word.toLowerCase())
-    )
-  ) {
+// 注目キーワードをチェック
+if (
+  keywordSettings.medium.some(word =>
+    text.includes(word.toLowerCase())
+  )
+) {
     return {
       label: "注目",
       className: "medium"
