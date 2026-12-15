@@ -441,6 +441,20 @@ if (!countArea) {
 
 // 重要度に応じてニュースを並べ替え
 items.sort((a, b) => {
+  // 重要度別の件数を集計
+const importanceCounts = {
+  high: 0,
+  medium: 0,
+  low: 0
+};
+
+items.forEach(item => {
+  const title = item.querySelector("title")?.textContent?.trim() || "";
+  const summary = item.querySelector("description")?.textContent?.trim() || "";
+
+  const importance = judgeImportance(title, summary, category);
+  importanceCounts[importance.className]++;
+});
   const titleA = a.querySelector("title")?.textContent?.trim() || "";
   const summaryA = a.querySelector("description")?.textContent?.trim() || "";
 
