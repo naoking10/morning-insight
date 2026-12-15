@@ -385,6 +385,18 @@ async function loadNews(category = "0") {
 
   const newsArea = document.getElementById("news");
 
+// 重要度別の件数表示エリア
+let countArea = document.getElementById("importanceCounts");
+
+if (!countArea) {
+  countArea = document.createElement("div");
+  countArea.id = "importanceCounts";
+  countArea.style.display = "flex";
+  countArea.style.gap = "8px";
+  countArea.style.margin = "12px 0";
+  newsArea.parentNode.insertBefore(countArea, newsArea);
+}
+  
   const categoryNames = {
     "0": "総合",
     "1": "社会",
