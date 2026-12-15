@@ -427,6 +427,26 @@ async function loadNews(category = "0") {
       xml.querySelectorAll("item")
     ).slice(0, 10);
 
+// 重要度に応じてニュースを並べ替え
+items.sort((a, b) => {
+  const titleA = a.querySelector("title")?.textContent?.trim() || "";
+  const summaryA = a.querySelector("description")?.textContent?.trim() || "";
+
+  const titleB = b.querySelector("title")?.textContent?.trim() || "";
+  const summaryB = b.querySelector("description")?.textContent?.trim() || "";
+
+  const rank = {
+    high: 3,
+    medium: 2,
+    low: 1
+  };
+
+  const importanceA = judgeImportance(titleA, summaryA, category);
+  const importanceB = judgeImportance(titleB, summaryB, category);
+
+  return rank[importanceB.className] - rank[importanceA.className];
+});
+    
     if (items.length === 0) {
       throw new Error("ニュースがありません");
     }
