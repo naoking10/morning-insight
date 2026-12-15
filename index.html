@@ -455,6 +455,25 @@ items.forEach(item => {
   const importance = judgeImportance(title, summary, category);
   importanceCounts[importance.className]++;
 });
+
+// 重要度別の件数を画面に表示
+document.getElementById("importanceCounts").innerHTML = `
+  <div style="flex:1; background:#fde8e7; color:#c0392b; padding:12px 6px; border-radius:10px; text-align:center;">
+    <div style="font-size:22px; font-weight:bold;">${importanceCounts.high}</div>
+    <div style="font-size:11px;">重要</div>
+  </div>
+
+  <div style="flex:1; background:#fff2d8; color:#a66b00; padding:12px 6px; border-radius:10px; text-align:center;">
+    <div style="font-size:22px; font-weight:bold;">${importanceCounts.medium}</div>
+    <div style="font-size:11px;">注目</div>
+  </div>
+
+  <div style="flex:1; background:#e8edf2; color:#607080; padding:12px 6px; border-radius:10px; text-align:center;">
+    <div style="font-size:22px; font-weight:bold;">${importanceCounts.low}</div>
+    <div style="font-size:11px;">参考</div>
+  </div>
+`;
+  
   const titleA = a.querySelector("title")?.textContent?.trim() || "";
   const summaryA = a.querySelector("description")?.textContent?.trim() || "";
 
