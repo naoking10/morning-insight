@@ -411,17 +411,55 @@ ${newsText}
 そのまま声に出して読める完成原稿だけを出力してください。
 `;
 
-    await navigator.clipboard.writeText(prompt);
 
-    alert(
-      "ニュース取得完了！\n" +
-      "取得カテゴリー：" + successCount + "/7\n" +
-      "重要・注目ニュース：" + allNews.length + "本\n\n" +
-      "ChatGPTに貼り付けてください。"
-    );
+    // 依頼文を画面に表示
+    const resultArea = document.createElement("div");
+    resultArea.style.marginTop = "15px";
 
-    window.open("https://chatgpt.com/", "_blank");
+    const promptArea = document.createElement("textarea");
+    promptArea.value = prompt;
+    promptArea.readOnly = true;
+    promptArea.style.width = "100%";
+    promptArea.style.minHeight = "180px";
+    promptArea.style.marginTop = "10px";
 
+    const copyButton = document.createElement("button");
+    copyButton.textContent = "依頼文をコピー";
+    copyButton.style.marginTop = "10px";
+
+    copyButton.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(prompt);
+        alert("依頼文をコピーしました！");
+      } catch (error) {
+        promptArea.focus();
+        promptArea.select();
+        alert("依頼文を選択しました。長押ししてコピーしてください。");
+      }
+    };
+
+    const openButton = document.createElement("button");
+    openButton.textContent = "ChatGPTを開く";
+    openButton.style.marginTop = "10px";
+    openButton.style.marginLeft = "8px";
+
+    openButton.onclick = () => {
+      window.open("https://chatgpt.com/", "_blank");
+    };
+
+    resultArea.innerHTML =
+      "<p><strong>ニュース取得完了！</strong></p>" +
+      "<p>取得カテゴリー：" + successCount + "/7<br>" +
+      "重要・注目ニュース：" + allNews.length + "本</p>";
+
+    resultArea.appendChild(promptArea);
+    resultArea.appendChild(document.createElement("br"));
+    resultArea.appendChild(copyButton);
+    resultArea.appendChild(openButton);
+
+    document.getElementById("message").parentNode.appendChild(resultArea);
+
+    
   } catch (error) {
 
     console.error("朝礼ニュース取得エラー:", error);
