@@ -292,12 +292,18 @@ async function createMorningMessage() {
             category.id
           );
 
+
+          const link =
+            item.querySelector("link")?.textContent?.trim() || "";
+
           return {
             category: category.name,
             title: title,
             summary: summary,
+            link: link,
             importance: importance.className
           };
+
 
         })
 
@@ -357,10 +363,12 @@ async function createMorningMessage() {
         categoryNews.map(item =>
           "・" + item.title +
           "（" + (item.importance === "high" ? "重要" : "注目") + "）\n" +
-          item.summary.substring(0, 180)
-        ).join("\n");
+          item.summary.substring(0, 180) +
+          "\n記事URL：" + (item.link || "URLなし")
+        ).join("\n\n");
 
     }).filter(Boolean).join("\n\n");
+
 
     // 取得状況
     const successCount = results.filter(
@@ -425,6 +433,12 @@ ${newsText}
 ・話題を詰め込みすぎない
 ・最後は社員への前向きな一言で締めくくる
 そのまま声に出して読める完成原稿だけを出力してください。
+・朝礼原稿の後に、必ず「参考情報（出典）」を別枠で付ける
+・参考情報には、使用したニュースのカテゴリー名、正式なニュースタイトル、記事URLを記載する
+・参考情報は実際に提供されたニュース一覧から選び、カテゴリーを推測しない
+・複数のニュースを使用した場合は、それぞれの出典をすべて記載する
+・記事URLがない場合は「記事URLなし」と明記し、架空のリンクを作らない
+・朝礼原稿の本文にはURLを入れず、読み上げやすさを保つ
 
 `;
 
