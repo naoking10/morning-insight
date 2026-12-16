@@ -219,6 +219,8 @@
     }
     
 // 朝礼メッセージ作成
+
+// 全カテゴリーの重要・注目ニュースから朝礼メッセージを作成
 async function createMorningMessage() {
 
   const today = new Date();
@@ -228,61 +230,207 @@ async function createMorningMessage() {
     (today.getMonth() + 1) + "月" +
     today.getDate() + "日";
 
-  // 現在表示されているニュースを取得
-  const newsText = Array.from(
-    document.querySelectorAll("#news .news")
-  ).map(item => item.innerText).join("\n");
+  const categories = [
+    { id: "0", name: "総合" },
+    { id: "1", name: "社会" },
+    { id: "2", name: "文化" },
+    { id: "3", name: "科学" },
+    { id: "4", name: "政治" },
+    { id: "5", name: "経済" },
+    { id: "6", name: "国際" }
+  ];
 
-  const prompt = `
+  alert("全カテゴリーから重要・注目ニュースを取得します。少しお待ちください。");
+
+  try {
+
+    // 7カテゴリーのニュースを同時に取得
+    const results = await Promise.allSettled(
+      categories.map(async category => {
+
+        const feedUrl =
+          "https://news.web.nhk/n-data/conf/na/rss/cat"
+          + category.id + ".xml";
+
+        const response = await fetch(
+          "https://proxy.cors.dev/" + feedUrl,
+          { credentials: "omit" }
+        );
+
+        if (!response.ok) {
+          throw new Error(category.name + "の取得に失敗");
+        }
+
+        const xmlText = await response.text();
+
+        const xml = new DOMParser().parseFromString(
+          xmlText,
+          "application/xml"
+        );
+
+        if (xml.querySelector("parsererror")) {
+          throw new Error("RSSの解析に失敗");
+        }
+
+        // カテゴリーのニュースを取得
+        const items = Array.from(
+          xml.querySelectorAll("item")
+        );
+
+        return items.map(item => {
+
+          const title =
+            item.querySelector("title")?.textContent?.trim() || "";
+
+          const summary =
+            item.querySelector("description")?.textContent?.trim() || "";
+
+          // 重要度を判定
+          const importance = judgeImportance(
+            title,
+            summary,
+            category.id
+          );
+
+          return {
+            category: category.name,
+            title: title,
+            summary: summary,
+            importance: importance.className
+          };
+
+        })
+
+        // 重要・注目ニュースだけを残す
+        .filter(item =>
+          ["high", "medium"].includes(item.importance)
+        )
+
+        // カテゴリーごとに最大5本
+        .slice(0, 5);
+
+      })
+    );
+
+    // 取得できたニュースをまとめる
+    let allNews = [];
+
+    results.forEach(result => {
+      if (result.status === "fulfilled") {
+        allNews.push(...result.value);
+      }
+    });
+
+    // タイトルの重複を除外
+    const seenTitles = new Set();
+
+    allNews = allNews.filter(item => {
+
+      const normalizedTitle = item.title
+        .replace(/\s/g, "")
+        .toLowerCase();
+
+      if (seenTitles.has(normalizedTitle)) {
+        return false;
+      }
+
+      seenTitles.add(normalizedTitle);
+      return true;
+    });
+
+    if (allNews.length === 0) {
+      throw new Error("重要・注目ニュースを取得できませんでした");
+    }
+
+    // カテゴリー別に整理
+    const newsText = categories.map(category => {
+
+      const categoryNews = allNews.filter(
+        item => item.category === category.name
+      );
+
+      if (categoryNews.length === 0) {
+        return "";
+      }
+
+      return "【" + category.name + "】\n" +
+        categoryNews.map(item =>
+          "・" + item.title +
+          "（" + (item.importance === "high" ? "重要" : "注目") + "）\n" +
+          item.summary.substring(0, 180)
+        ).join("\n");
+
+    }).filter(Boolean).join("\n\n");
+
+    // 取得状況
+    const successCount = results.filter(
+      result => result.status === "fulfilled"
+    ).length;
+
+    const prompt = `
 あなたは大企業の部長を支える朝礼メッセージ作成コンシェルジュです。
 
 今日は${dateText}です。
 
+【ニュース取得状況】
+7カテゴリー中${successCount}カテゴリーから取得しました。
+重要・注目ニュースは重複除外後${allNews.length}本です。
+
 【今日のニュース】
-${newsText || "ニュース情報なし"}
+${newsText}
 
 【依頼】
-まず、今日の日付に関する情報を確認してください。
+すべてのカテゴリーのニュースを横断的に確認し、今日の社会の動きを幅広く把握してください。
 
-特に次の話題を調べてください。
+さらに、今日の日付に関係する次の話題も確認してください。
+
 ・今日の記念日や歴史的な出来事
-・季節の行事、風物詩、旬の話題
+・季節の行事や風物詩
 ・交通安全運動などの社会的な取り組み
-・最近の社会情勢や世の中の動き
+・最近の社会情勢
 ・通信、IT、AI業界の最新動向
 
-情報を確認できる場合は、信頼できる情報を優先してください。
-確認できない記念日や出来事を創作してはいけません。
+確認できない情報を創作してはいけません。
 
-そのうえで、今日のニュースと組み合わせ、朝礼で話す約1分間のメッセージを作成してください。
-
-【メッセージの方向性】
-・社員が「へえ、そうなんだ」と思える身近な話題から始める
-・話題を仕事や職場での気づきにつなげる
+【朝礼メッセージの方向性】
+・複数のニュースを見渡したうえで、最も伝える価値のあるテーマを1つ選ぶ
+・社員が身近に感じられる話題から始める
+・ニュースを単に紹介するのではなく、仕事への気づきにつなげる
 ・安全、品質、チームワーク、挑戦、感謝を大切にする
 ・通信インフラを支える仕事との関連も意識する
 ・部長が自分の言葉で語るような自然で温かい口調にする
-・説教くさくせず、前向きな気持ちになれる内容にする
-・最後は社員への一言で締めくくる
+・最後は社員への前向きな一言で締めくくる
 
 【品質ルール】
-・話題を詰め込みすぎず、中心テーマは1つに絞る
-・一般論だけで終わらず、具体的なエピソードや気づきを入れる
+・重要度の高いニュースを優先する
 ・事実と推測を混同しない
-・過去の話題を無理に今日の話題として扱わない
+・話題を詰め込みすぎず、テーマは1つに絞る
+・一般論だけで終わらず、具体的な気づきを入れる
 ・約1分間で自然に話せる長さにする
 
 そのまま声に出して読める完成原稿だけを出力してください。
 `;
 
-  try {
     await navigator.clipboard.writeText(prompt);
-    alert("朝礼メッセージの依頼文をコピーしました。ChatGPTに貼り付けてください。");
+
+    alert(
+      "ニュース取得完了！\n" +
+      "取得カテゴリー：" + successCount + "/7\n" +
+      "重要・注目ニュース：" + allNews.length + "本\n\n" +
+      "ChatGPTに貼り付けてください。"
+    );
+
     window.open("https://chatgpt.com/", "_blank");
+
   } catch (error) {
-    alert("コピーできませんでした。もう一度お試しください。");
+
+    console.error("朝礼ニュース取得エラー:", error);
+
+    alert("ニュースの取得に失敗しました。\n" + error.message);
+
   }
 }
+
     
     // キーワード設定の初期値
 const defaultKeywords = {
